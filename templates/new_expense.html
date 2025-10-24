@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Nuevo Gasto</h2>
+    <form method="post">
+        <label for="description">Descripción</label>
+        <textarea name="description" id="description"></textarea>
+        <br>
+        <label for="amount">Monto</label>
+        <input type="text" name="amount" id="amount">
+        <br>
+        <button type="submit">Registrar Gasto</button>
+    </form>
+{% endblock %}

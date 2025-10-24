@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Contabilidad para Ferretería</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Sistema de Contabilidad para Ferretería</h1>
+
+    <h2>Resumen</h2>
+    <p><strong>Valor total del inventario:</strong> ${{ total_inventory_value }}</p>
+    <p><strong>Ventas totales:</strong> ${{ total_sales }}</p>
+    <p><strong>Gastos totales:</strong> ${{ total_expenses }}</p>
+
+    <h2>Productos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product['name'] }}</td>
+                <td>{{ product['description'] }}</td>
+                <td>{{ product['quantity'] }}</td>
+                <td>${{ product['price'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Ventas</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Total</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sale in sales %}
+            <tr>
+                <td>{{ sale['product_id'] }}</td>
+                <td>{{ sale['quantity'] }}</td>
+                <td>${{ sale['total_price'] }}</td>
+                <td>{{ sale['sale_date'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Gastos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Descripción</th>
+                <th>Monto</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for expense in expenses %}
+            <tr>
+                <td>{{ expense['description'] }}</td>
+                <td>${{ expense['amount'] }}</td>
+                <td>{{ expense['expense_date'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Clientes a Crédito</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Monto Adeudado</th>
+                <th>Fecha de Vencimiento</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for customer in credit_customers %}
+            <tr>
+                <td>{{ customer['name'] }}</td>
+                <td>${{ customer['amount_due'] }}</td>
+                <td>{{ customer['due_date'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

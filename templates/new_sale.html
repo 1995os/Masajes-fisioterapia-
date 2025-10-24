@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Nueva Venta</h2>
+    <form method="post">
+        <label for="product_id">Producto</label>
+        <select name="product_id" id="product_id">
+            {% for product in products %}
+                <option value="{{ product['id'] }}">{{ product['name'] }} (Stock: {{ product['quantity'] }})</option>
+            {% endfor %}
+        </select>
+        <br>
+        <label for="quantity">Cantidad</label>
+        <input type="number" name="quantity" id="quantity">
+        <br>
+        <button type="submit">Registrar Venta</button>
+    </form>
+{% endblock %}

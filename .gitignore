@@ -1,0 +1,4 @@
+database.db
+flask_output.log
+__pycache__/
+*.pyc

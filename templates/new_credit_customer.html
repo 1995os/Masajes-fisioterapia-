@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Nuevo Cliente a Crédito</h2>
+    <form method="post">
+        <label for="name">Nombre</label>
+        <input type="text" name="name" id="name">
+        <br>
+        <label for="amount_due">Monto Adeudado</label>
+        <input type="text" name="amount_due" id="amount_due">
+        <br>
+        <label for="due_date">Fecha de Vencimiento</label>
+        <input type="date" name="due_date" id="due_date">
+        <br>
+        <button type="submit">Añadir</button>
+    </form>
+{% endblock %}
